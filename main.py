@@ -1,4 +1,7 @@
-"""One-line story entry, written to /output/entry.txt."""
+"""One-line story entry, written to /output/entry.txt.
+
+Revised in the main session after a first run.
+"""
 
 import os
 
