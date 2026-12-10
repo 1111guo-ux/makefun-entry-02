@@ -1,18 +1,21 @@
-"""Write the one-line entry for One Line, One Whole Story to /output/entry.txt."""
+"""One-line story entry, written to /output/entry.txt."""
 
 import os
 
-# Deterministic one-line program: no network, no randomness.
-from pathlib import Path
-
-SENTENCE = 'She kept his voicemail for eleven years, and on the morning she finally deleted it, her daughter asked why she was smiling at an empty phone.'
+LINE = (
+    "She kept his voicemail for eleven years, and on the morning she "
+    "finally deleted it, her daughter asked why she was smiling at an "
+    "empty phone."
+)
 
 
 def main() -> None:
-    assert 1 <= len(SENTENCE) <= 200, len(SENTENCE)
-    output = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(SENTENCE + "\n", encoding="utf-8")
+    # Gate: exactly one line within the length limit.
+    assert 1 <= len(LINE) <= 240, len(LINE)
+    assert "\n" not in LINE
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
